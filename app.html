@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Demos</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #fafafa; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .demo-box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        input, button { padding: 8px 12px; margin-top: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #3498db; color: white; border: none; cursor: pointer; }
+        button:hover { background: #2980b9; }
+        ul { margin-top: 15px; padding-left: 20px; }
+    </style>
+</head>
+<body>
+    <div class="demo-box">
+        <h3>1. Counter (Closures)</h3>
+        <p>Count: <span id="count-display">0</span></p>
+        <button id="increment-btn">Increment</button>
+    </div>
+    <div class="demo-box">
+        <h3>2. Mini To-Do (DOM)</h3>
+        <input type="text" id="task-input" placeholder="Enter task...">
+        <button id="add-btn">Add Task</button>
+        <ul id="task-list"></ul>
+    </div>
+    <div class="demo-box">
+        <h3>3. Promise Simulator</h3>
+        <button id="fetch-btn">Simulate Fetch</button>
+        <p id="fetch-status" style="margin-top: 10px; color: #555;">Waiting...</p>
+    </div>
+
+    <script>
+        // 1. Closures
+        const setupCounter = () => { let count = 0; return () => ++count; };
+        const increment = setupCounter();
+        document.getElementById('increment-btn').addEventListener('click', () => {
+            document.getElementById('count-display').innerText = increment();
+        });
+
+        // 2. DOM Manipulation
+        const taskInput = document.getElementById('task-input');
+        const taskList = document.getElementById('task-list');
+        document.getElementById('add-btn').addEventListener('click', () => {
+            if (taskInput.value.trim()) {
+                const li = document.createElement('li');
+                li.textContent = taskInput.value.trim();
+                taskList.appendChild(li);
+                taskInput.value = ''; 
+            }
+        });
+
+        // 3. Promises
+        const simulateDataFetch = () => new Promise(resolve => setTimeout(() => resolve("Data loaded!"), 1500));
+        document.getElementById('fetch-btn').addEventListener('click', async () => {
+            const statusText = document.getElementById('fetch-status');
+            statusText.innerText = "Fetching..."; statusText.style.color = "#e67e22";
+            const result = await simulateDataFetch();
+            statusText.innerText = result; statusText.style.color = "#27ae60";
+        });
+    </script>
+</body>
+</html>
